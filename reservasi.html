@@ -143,7 +143,7 @@
 <body>
   <main class="container">
     <header class="page-top">
-      <a class="back-link" href="https://rumahpijatboyolali.web.id/" aria-label="Kembali ke halaman landing"><span aria-hidden="true">←</span> Kembali</a>
+      <a class="back-link" href="./" aria-label="Kembali ke beranda"><span aria-hidden="true">←</span> Kembali</a>
       <p class="page-caption">Reservasi Rumah Pijat Boyolali</p>
     </header>
     <div class="reservation-layout">
@@ -207,9 +207,9 @@
               </li>
             </ul>
           </section>
-          <div class="field full"><label for="lokasi">Link Google Maps (opsional)</label><div class="location">
-            <input id="lokasi" name="lokasi" type="text" placeholder="Link Google Maps (opsional)" autocomplete="url" aria-label="Link lokasi Google Maps">
-            <button class="locbtn" id="locationBtn" type="button" aria-label="Ambil lokasi perangkat" title="Ambil lokasi perangkat">📍</button>
+          <div class="field full" id="locationField" hidden><label for="lokasi">Link Google Maps (opsional)</label><div class="location">
+            <input id="lokasi" name="lokasi" type="text" placeholder="Link Google Maps (opsional)" autocomplete="url" aria-label="Link lokasi Google Maps" disabled>
+            <button class="locbtn" id="locationBtn" type="button" aria-label="Ambil lokasi perangkat" title="Ambil lokasi perangkat" disabled>📍</button>
           </div><small class="help">Tekan 📍 dan izinkan akses lokasi. Tautan Maps akan muncul di kolom ini.</small><div class="location-status" id="locationStatus" role="status" aria-live="polite"></div></div>
           <div class="field full"><label for="wa">No WhatsApp *</label><input id="wa" name="wa" type="tel" placeholder="No WhatsApp *" autocomplete="tel" required></div>
           <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
@@ -240,13 +240,29 @@
     const formStatus=document.getElementById('formStatus');
     const placeSelect=document.getElementById('jenis');
     const placeOptions=Array.from(document.querySelectorAll('.place-info-item'));
+    const locationField=document.getElementById('locationField');
+    let locationRequestId=0;
     function updatePlaceHighlight(){
       placeOptions.forEach(option=>{
         option.classList.toggle('is-selected',option.dataset.place===placeSelect.value);
       });
     }
-    placeSelect.addEventListener('change',updatePlaceHighlight);
+    function updateLocationField(){
+      const show=placeSelect.value==='Homecare';
+      locationField.hidden=!show;
+      locationInput.disabled=!show;
+      locationButton.disabled=!show;
+      if(!show){
+        locationRequestId++;
+        locationInput.value='';
+        locationStatus.textContent='';
+        locationStatus.className='location-status';
+        finishLocation();
+      }
+    }
+    placeSelect.addEventListener('change',()=>{updatePlaceHighlight();updateLocationField()});
     updatePlaceHighlight();
+    updateLocationField();
 
     function localDateValue(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`}
     dateInput.min=localDateValue(new Date());
@@ -272,12 +288,14 @@
         locationStatus.className='location-status visible error';
         return;
       }
+      const requestId=++locationRequestId;
       locationButton.disabled=true;
       locationButton.textContent='…';
       locationButton.classList.add('is-loading');
       locationStatus.textContent='Mengambil lokasi perangkat… Izinkan akses lokasi jika browser meminta.';
       locationStatus.className='location-status visible';
       navigator.geolocation.getCurrentPosition(position=>{
+        if(requestId!==locationRequestId||placeSelect.value!=='Homecare')return;
         const lat=position.coords.latitude;
         const lng=position.coords.longitude;
         locationInput.value=`https://maps.google.com/?q=${lat},${lng}`;
@@ -285,6 +303,7 @@
         locationStatus.className='location-status visible';
         finishLocation();
       },error=>{
+        if(requestId!==locationRequestId||placeSelect.value!=='Homecare')return;
         const messages={1:'Akses lokasi ditolak. Izinkan lokasi untuk situs ini di pengaturan browser, lalu coba lagi.',2:'Lokasi belum tersedia. Periksa GPS dan koneksi internet, lalu coba lagi.',3:'Permintaan lokasi terlalu lama. Coba tekan tombol sekali lagi.'};
         locationStatus.textContent=messages[error.code]||'Gagal mengambil lokasi. Silakan tempel tautan Maps secara manual.';
         locationStatus.className='location-status visible error';
@@ -292,7 +311,7 @@
       },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
     });
 
-    function finishLocation(){locationButton.disabled=false;locationButton.textContent='📍';locationButton.classList.remove('is-loading')}
+    function finishLocation(){locationButton.disabled=placeSelect.value!=='Homecare';locationButton.textContent='📍';locationButton.classList.remove('is-loading')}
 
     // Submit native ke Apps Script: browser berpindah ke halaman status setelah
     // data tersimpan. Tidak memakai fetch/iframe/popup yang bisa diblokir browser.
