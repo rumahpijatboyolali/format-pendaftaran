@@ -46,11 +46,11 @@
     .brand-panel h1 { max-width: 320px; margin: 0; color: #fffaf1; font-family: var(--serif); font-size: clamp(31px, 3vw, 42px); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; }
     .tag { margin: 13px 0 0; color: var(--gold-light); font-family: var(--serif); font-size: 16px; font-style: italic; }
     .brand-copy { max-width: 350px; margin: 22px 0 0; color: rgba(255,250,241,.68); font-size: 13px; line-height: 1.8; }
-    .note { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 15px; margin-top: 28px; padding: 16px 0; border-top: 1px solid rgba(221,193,142,.34); border-bottom: 1px solid rgba(221,193,142,.34); color: #fffaf1; font-size: 11px; line-height: 1.6; }
+    .note { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 15px; margin-top: 28px; padding: 16px 0; border-top: 1px solid rgba(221,193,142,.34); border-bottom: 1px solid rgba(221,193,142,.34); color: #fffaf1; }
     .note-price { min-width: 88px; }
     .note-label { display: block; color: var(--gold-light); font-size: 8px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
     .note strong { display: block; margin: 3px 0 0; color: #fffaf1; font-family: var(--serif); font-size: 34px; font-weight: 400; letter-spacing: -.035em; line-height: 1; }
-    .note-details { display: grid; gap: 7px; padding-left: 15px; border-left: 1px solid rgba(221,193,142,.5); color: #fffaf1; font-size: 12px; font-weight: 800; line-height: 1.35; }
+    .note-details { display: grid; gap: 5px; padding-left: 15px; border-left: 1px solid rgba(221,193,142,.5); color: #fffaf1; font-size: 11px; font-weight: 800; line-height: 1.35; }
     .note-details span:first-child { color: var(--gold-light); }
     .social { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 20px; margin-top: auto; padding-top: 27px; font-size: 11px; }
     .social a { color: rgba(255,250,241,.76); text-underline-offset: 3px; }
@@ -121,10 +121,10 @@
       .brand-panel h1 { font-size: clamp(22px, 7vw, 30px); }
       .tag { margin-top: 5px; font-size: 12px; }
       .brand-copy { margin-top: 14px; font-size: 12px; }
-      .note { grid-template-columns: auto 1fr; gap: 12px; margin-top: 14px; padding: 13px 0; }
+      .note { grid-template-columns: auto minmax(0,1fr); gap: 12px; margin-top: 14px; padding: 13px 0; }
       .note-price { min-width: 79px; }
       .note strong { font-size: 31px; }
-      .note-details { gap: 6px; padding-left: 11px; font-size: 11px; }
+      .note-details { gap: 6px; padding-left: 11px; font-size: 10px; }
       .social { gap: 18px; padding-top: 14px; }
       .form-panel { padding: 21px 17px 20px; }
       .form-heading { margin-bottom: 18px; padding-bottom: 16px; }
@@ -144,7 +144,7 @@
 <body>
   <main class="container">
     <header class="page-top">
-      <a class="back-link" href="./" aria-label="Kembali ke beranda"><span aria-hidden="true">←</span> Kembali</a>
+      <a class="back-link" id="backLink" href="Index.html" aria-label="Kembali ke beranda"><span aria-hidden="true">←</span> Kembali</a>
       <p class="page-caption">Reservasi Rumah Pijat Boyolali</p>
     </header>
     <div class="reservation-layout">
@@ -153,7 +153,7 @@
         <h1 id="brandTitle">Rumah Pijat Boyolali</h1>
         <p class="tag">"Relax, Healthy and Happy"</p>
         <p class="brand-copy">Setiap cerita dan kebutuhan Anda kami hargai, dan kami siap menyambut Anda dengan perhatian serta pelayanan yang hangat.</p>
-        <aside class="note" aria-label="Tarif pijat">
+        <aside class="note" aria-label="Tarif pijat dan durasi">
           <div class="note-price"><span class="note-label">Tarif Pijat</span><strong>100K</strong></div>
           <div class="note-details"><span>⏱ Durasi ± 2 Jam</span><span>Belom Termasuk Ongkir</span></div>
         </aside>
@@ -220,6 +220,11 @@
     </div>
   </main>
   <script>
+    const backLink=document.getElementById('backLink');
+    if(new URLSearchParams(window.location.search).get('from')==='lokasi-layanan'){
+      backLink.href='lokasi-layanan.html';
+      backLink.setAttribute('aria-label','Kembali ke halaman lokasi layanan');
+    }
     document.addEventListener('input',e=>{const el=e.target;if(!el.matches('input[type="text"],textarea')||e.isComposing)return;const a=el.selectionStart,b=el.selectionEnd;const v=el.value.replace(/(^|\s)(\S)/g,(m,s,l)=>s+l.toUpperCase());if(v!==el.value){el.value=v;try{el.setSelectionRange(a,b)}catch(_){}}});
     const form=document.getElementById('reservationForm');
     const dateInput=document.getElementById('tanggal');
