@@ -32,9 +32,12 @@
     .map{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 13px;border:1px solid var(--line);color:#f1dfc1;font:700 11px system-ui,sans-serif;text-decoration:none;white-space:nowrap;transition:background .16s ease,color .16s ease}
     .map:hover{background:var(--paper);color:var(--night)}
     .note{margin:22px 0 0;text-align:center;color:#a99a84;font:11px/1.6 system-ui,sans-serif}
-    .back{display:flex;justify-content:center;margin-top:23px}
-    .back a{padding:11px 18px;border:1px solid rgba(201,158,105,.35);font:700 11px system-ui,sans-serif;text-decoration:none;letter-spacing:.04em}
-    .back a:hover{background:rgba(185,138,86,.12)}
+    .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:11px;margin-top:23px}
+    .actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font:700 11px system-ui,sans-serif;text-decoration:none;letter-spacing:.04em}
+    .reserve{border:1px solid var(--gold);color:var(--night);background:var(--paper)}
+    .reserve:hover{background:#f5e7cd}
+    .back{border:1px solid rgba(201,158,105,.35);color:var(--paper)}
+    .back:hover{background:rgba(185,138,86,.12)}
     @media(max-width:560px){.poster{padding:30px 22px}.service{grid-template-columns:43px 1fr;gap:10px;padding:14px 11px}.number{width:36px;height:36px;font-size:17px}.service .map{grid-column:2;justify-self:start;min-height:36px}h2{font-size:19px}.brand{margin-bottom:34px}}
     @media(prefers-reduced-motion:reduce){.map{transition:none}}
   </style>
@@ -53,22 +56,25 @@
     <section class="services" aria-label="Lokasi pelayanan">
       <article class="service">
         <span class="number" aria-hidden="true">01</span>
-        <div><h2>Layanan Outlet</h2><p class="detail">Silakan datang langsung ke outlet Ema Babyspa.</p><span class="time">MULAI PUKUL 08.00</span></div>
+        <div><h2>Layanan Outlet</h2><p class="detail">Pelayanan dilakukan pagi hari di Outlet Ema Babyspa.</p><span class="time">PUKUL 08.00</span></div>
         <a class="map" href="https://maps.app.goo.gl/aHkwbzasRmdKWS3g7" target="_blank" rel="noopener">BUKA MAPS ↗</a>
       </article>
       <article class="service">
         <span class="number" aria-hidden="true">02</span>
-        <div><h2>Layanan Rumah</h2><p class="detail">Pelayanan di lokasi Rumah Pijat Boyolali.</p><span class="time">MULAI PUKUL 18.00 / 19.00</span></div>
+        <div><h2>Layanan Rumah</h2><p class="detail">Pelayanan dilakukan di Rumah terapis lokasi di maps Rumah Pijat Boyolali.</p><span class="time">PUKUL 18.00 / 19.00</span></div>
         <a class="map" href="https://maps.app.goo.gl/hcddMLWVSL3LMEJe8" target="_blank" rel="noopener">BUKA MAPS ↗</a>
       </article>
     </section>
 
     <article class="service">
       <span class="number" aria-hidden="true">03</span>
-      <div><h2>Layanan Homecare</h2><p class="detail">Terapis datang ke lokasi customer. Saat reservasi, cantumkan alamat lengkap atau bagikan tautan Google Maps lokasi Anda.</p></div>
+      <div><h2>Layanan Homecare</h2><p class="detail">Terapis datang ke lokasi customer. Saat reservasi, cantumkan alamat lengkap atau bagikan tautan Google Maps lokasi Anda.</p><span class="time">PUKUL 08.00, 18.00 / 19.00</span></div>
     </article>
     <p class="note">Waktu pelayanan Rumah dan Outlet mengikuti keterangan di atas. Untuk memastikan jadwal, silakan hubungi kami saat reservasi.</p>
-    <nav class="back" aria-label="Navigasi"><a href="Index.html">← KEMBALI KE BERANDA</a></nav>
+    <nav class="actions" aria-label="Navigasi">
+      <a class="reserve" href="reservasi.html?from=lokasi-layanan">BUAT RESERVASI</a>
+      <a class="back" href="Index.html">← KEMBALI KE BERANDA</a>
+    </nav>
   </main>
 </body>
 </html>
